@@ -12,8 +12,8 @@
 - [x] Create GitHub repository
 - [x] Set up local project structure
 - [x] Create Python virtual environment
-- [ ] Build initial FastAPI application
-- [ ] Implement JSON endpoints
+- [x] Build initial FastAPI application
+- [x] Implement JSON endpoints
 - [ ] Integrate Jinja2 templates
 
 ## Current Stage
