@@ -1,0 +1,79 @@
+
+/* Base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px;
+    background: #f5f6fa;
+    color: #202432;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 24px;
+}
+
+.content-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.content-card h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+}
+
+.content-card p {
+    color: #687080;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* Status badges */
+.status-draft,
+.status-review,
+.status-scheduled,
+.status-published,
+.status-initial {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-draft {
+    background: #fff1d6;
+    color: #946200;
+}
+
+.status-review {
+    background: #e9e4ff;
+    color: #6042b5;
+}
+
+.status-scheduled {
+    background: #dceeff;
+    color: #1762a3;
+}
+
+.status-published {
+    background: #dcfce7;
+    color: #187343;
+}
+
+.status-initial {
+    background: #eeeeee;
+    color: #555555;
+}

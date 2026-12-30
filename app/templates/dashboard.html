@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %} Dashboard {% endblock %}
+{% block content %}
+    <p>CLIPFLOW</p>
+    <h1>Welcome to {{ app_name }}</h1>
+    <p>{{ description }}</p>
+    <p>Application status: {{ status }}</p>
+    <br>
+    <h1>Content Overview.</h1>
+    {% for record in records %}
+    <div class="content-card">
+        <h3>{{ record.title }}</h3>
+        {% if record.status == "Draft" %}
+            <span class="status-draft">{{ record.status }}</span>
+        {% elif record.status == "In Review" %}
+            <span class="status-review">{{ record.status }}</span>
+        {% elif record.status == "Scheduled" %}
+            <span class="status-scheduled">{{ record.status }}</span>
+        {% elif record.status == "Published" %}
+            <span class="status-published">{{ record.status }}</span>
+        {% else %}
+            <span class="status-initial">{{ record.status }}</span>
+        {% endif %}
+        <p>{{ record.platform }} · {{ record.client }}</p>
+        <p>{{ record.format }}</p>
+    </div>
+    {% endfor %}
+{% endblock %}

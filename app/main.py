@@ -1,9 +1,19 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+
+from pathlib import Path
+TEMPLATES_PATH = Path(__file__).parent / "templates"
+STATIC_PATH = Path(__file__).parent / "static"
 
 app = FastAPI(
     title="Clipflow",
     description="A content operations management system"
 )
+
+templates = Jinja2Templates(directory=TEMPLATES_PATH)
+
+app.mount("/static", StaticFiles(directory=STATIC_PATH), name="static")
 
 content_records = [
     {
@@ -50,3 +60,12 @@ def home():
 @app.get("/api/content")
 def get_content_records():
     return content_records
+
+@app.get("/dashboard", include_in_schema=False)
+def get_dashboard(request: Request):
+    return templates.TemplateResponse(request, "dashboard.html", {
+        "app_name": "Clipflow",
+        "description": "A content operations management system",
+        "status": "initial stage",
+        "records": content_records}
+    )
