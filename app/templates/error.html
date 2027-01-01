@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ error_title }}{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-card">
+        <p class="error-eyebrow">CLIPFLOW · ERROR</p>
+
+        <h1 class="error-code">{{ status_code }}</h1>
+
+        <h2>{{ error_title }}</h2>
+
+        <p class="error-message">{{ error_message }}</p>
+
+        <a class="error-back-link" href="{{ url_for(back_url) }}">
+            {{ back_label }}
+        </a>
+    </div>
+</section>
+{% endblock %}

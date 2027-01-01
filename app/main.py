@@ -1,6 +1,10 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, status, HTTPException
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from http import HTTPStatus
 
 from pathlib import Path
 TEMPLATES_PATH = Path(__file__).parent / "templates"
@@ -50,6 +54,49 @@ content_records = [
     },
 ]
 
+@app.exception_handler(StarletteHTTPException)
+def general_exception_handler(request: Request, exception: StarletteHTTPException):
+    message = (
+        exception.detail if exception.detail else "An error occurred. Please try again later."
+    )
+    if request.url.path.startswith('/api/'):
+        return JSONResponse(
+            status_code=exception.status_code,
+            content={"detail": message},
+        )
+    return templates.TemplateResponse(
+        request,
+        "error.html",
+        {
+            "status_code": exception.status_code,
+            "error_title":HTTPStatus(exception.status_code).phrase,
+            "error_message" : message,
+            "back_url" : "get_dashboard",
+            "back_label":"Back to Dashboard"
+        },
+        status_code=exception.status_code
+    )
+
+@app.exception_handler(RequestValidationError)
+def general_exception_handler(request: Request, exception: RequestValidationError):
+    if request.url.path.startswith('/api/'):
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content={"detail": exception.errors()},
+        )
+    return templates.TemplateResponse(
+        request,
+        "error.html",
+        {
+            "status_code": status.HTTP_422_UNPROCESSABLE_CONTENT,
+            "error_title":HTTPStatus(status.HTTP_422_UNPROCESSABLE_CONTENT).phrase,
+            "error_message" : "Invalid request. Please check your input and try again",
+            "back_url" : "get_dashboard",
+            "back_label":"Back to Dashboard"
+        },
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT
+    )
+
 @app.get("/")
 def home():
     return {
@@ -67,5 +114,20 @@ def get_dashboard(request: Request):
         "app_name": "Clipflow",
         "description": "A content operations management system",
         "status": "initial stage",
-        "records": content_records}
+        "records": content_records
+        }
     )
+
+@app.get("/api/content/{content_id}")
+def get_content_using_id(content_id: str):
+    for record in content_records:
+        if record["id"] == content_id:
+            return record
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content Not Found")
+
+@app.get("/content/{content_id}", name="content_detail", include_in_schema=False)
+def get_content_detail(request: Request, content_id: str):
+    for record in content_records:
+        if record["id"] == content_id:
+            return templates.TemplateResponse(request, "content_detail.html", {"record": record})
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content Not Found")

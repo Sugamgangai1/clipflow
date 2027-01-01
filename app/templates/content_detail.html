@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Content Details{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('get_dashboard') }}">← Back to Dashboard</a>
+
+    <section class="content-detail">
+        <p>CONTENT DETAILS</p>
+
+        <h1>{{ record.title }}</h1>
+
+        {% if record.status == "Draft" %}
+            <span class="status-draft">{{ record.status }}</span>
+        {% elif record.status == "In Review" %}
+            <span class="status-review">{{ record.status }}</span>
+        {% elif record.status == "Scheduled" %}
+            <span class="status-scheduled">{{ record.status }}</span>
+        {% elif record.status == "Published" %}
+            <span class="status-published">{{ record.status }}</span>
+        {% else %}
+            <span class="status-initial">{{ record.status }}</span>
+        {% endif %}
+
+        <div class="content-information">
+            <p><strong>Content ID:</strong> {{ record.id }}</p>
+            <p><strong>Platform:</strong> {{ record.platform }}</p>
+            <p><strong>Client:</strong> {{ record.client }}</p>
+            <p><strong>Format:</strong> {{ record.format }}</p>
+        </div>
+    </section>
+{% endblock %}

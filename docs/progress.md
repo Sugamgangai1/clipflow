@@ -6,7 +6,8 @@
 |-------|-------|--------|
 | 01 | Getting Started — Web App + REST API | Completed |
 | 02 | HTML Frontend — Jinja2 Templates | Completed |
-
+| 03 | Path Parameters - Validation and Error Handling | Completed |
+| 04 | Pydantic Models and Request/Response Validation | Upcoming |
 ## Project Milestones
 
 - [x] Create GitHub repository
@@ -22,11 +23,19 @@
 - [x] Static file serving with FastAPI
 - [x] CSS integration
 - [x] Template inheritance using base.html
+- [x] Path parameters and individual resource retrieval
+- [x] HTTP 404 error handling
+- [x] Individual content detail pages
+- [x] Dashboard navigation to detail pages
+- [x] Custom HTTP exception handler
+- [x] API JSON and browser HTML error responses
+- [x] Custom request validation exception handler
+- [x] Validation and error-handling tests
 
 ## Current Stage
 
-Completed Videos 1–2: FastAPI fundamentals and Jinja2 frontend integration.
+Completed Videos 1–3: FastAPI fundamentals, Jinja2 frontend integration, path parameters, validation, and custom exception handling.
 
-ClipFlow currently supports JSON endpoints, dynamic HTML rendering, template inheritance, and static CSS serving.
+ClipFlow currently supports individual content retrieval, detail pages, API and browser-specific error responses, and custom request validation handling.
 
-Next: Video 3 — Path Parameters, Validation, and Error Handling.
+Next: Video 4 — Pydantic Models and Request/Response Validation.

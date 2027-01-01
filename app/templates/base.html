@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +8,54 @@
     <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
 </head>
 <body>
+    <header class="site-header">
+        <a href="{{ url_for('get_dashboard') }}" class="brand">
+            CLIPFLOW
+        </a>
+
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch to dark mode"
+            aria-pressed="false">
+            <span id="theme-icon">☾</span>
+            <span id="theme-label">Dark mode</span>
+        </button>
+    </header>
+
     <main>
         {% block content %}{% endblock %}
     </main>
+
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeLabel = document.getElementById("theme-label");
+
+        function applyTheme(theme) {
+            const isDark = theme === "dark";
+
+            document.body.classList.toggle("dark-theme", isDark);
+            themeIcon.textContent = isDark ? "☀" : "☾";
+            themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+            );
+        }
+
+        const savedTheme = localStorage.getItem("clipflow-theme") || "light";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.body.classList.contains("dark-theme");
+            const nextTheme = isDark ? "light" : "dark";
+
+            localStorage.setItem("clipflow-theme", nextTheme);
+            applyTheme(nextTheme);
+        });
+    </script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block title %} Dashboard {% endblock %}
 {% block content %}
-    <p>CLIPFLOW</p>
     <h1>Welcome to {{ app_name }}</h1>
     <p>{{ description }}</p>
     <p>Application status: {{ status }}</p>
@@ -9,7 +8,9 @@
     <h1>Content Overview.</h1>
     {% for record in records %}
     <div class="content-card">
-        <h3>{{ record.title }}</h3>
+        <a href="{{ url_for('content_detail', content_id=record.id) }}">
+            <h3>{{ record.title }}</h3>
+        </a>
         {% if record.status == "Draft" %}
             <span class="status-draft">{{ record.status }}</span>
         {% elif record.status == "In Review" %}
