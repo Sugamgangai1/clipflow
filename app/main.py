@@ -1,3 +1,7 @@
+from pathlib import Path
+TEMPLATES_PATH = Path(__file__).parent / "templates"
+STATIC_PATH = Path(__file__).parent / "static"
+
 from fastapi import FastAPI, Request, status, HTTPException
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
@@ -6,9 +10,8 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from http import HTTPStatus
 
-from pathlib import Path
-TEMPLATES_PATH = Path(__file__).parent / "templates"
-STATIC_PATH = Path(__file__).parent / "static"
+
+from .schemas import ContentCreate, ContentResponse
 
 app = FastAPI(
     title="Clipflow",
@@ -55,7 +58,7 @@ content_records = [
 ]
 
 @app.exception_handler(StarletteHTTPException)
-def general_exception_handler(request: Request, exception: StarletteHTTPException):
+def http_exception_handler(request: Request, exception: StarletteHTTPException):
     message = (
         exception.detail if exception.detail else "An error occurred. Please try again later."
     )
@@ -78,7 +81,7 @@ def general_exception_handler(request: Request, exception: StarletteHTTPExceptio
     )
 
 @app.exception_handler(RequestValidationError)
-def general_exception_handler(request: Request, exception: RequestValidationError):
+def request_validation_exception_handler(request: Request, exception: RequestValidationError):
     if request.url.path.startswith('/api/'):
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -104,7 +107,7 @@ def home():
             "description": "A content operations management system",
             "status": "initial stage"}
 
-@app.get("/api/content")
+@app.get("/api/content", response_model=list[ContentResponse])
 def get_content_records():
     return content_records
 
@@ -118,7 +121,7 @@ def get_dashboard(request: Request):
         }
     )
 
-@app.get("/api/content/{content_id}")
+@app.get("/api/content/{content_id}", response_model=ContentResponse)
 def get_content_using_id(content_id: str):
     for record in content_records:
         if record["id"] == content_id:
@@ -131,3 +134,18 @@ def get_content_detail(request: Request, content_id: str):
         if record["id"] == content_id:
             return templates.TemplateResponse(request, "content_detail.html", {"record": record})
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content Not Found")
+
+
+@app.post("/api/content", response_model=ContentResponse)
+def add_content(content: ContentCreate):
+    new_id = "cnt_" + str(101+len(content_records))
+    new_content = {
+        "id": new_id,
+        "title": content.title,
+        "platform": content.platform,
+        "format": content.format,
+        "status": "Draft",
+        "client": content.client,
+    }
+    content_records.append(new_content)
+    return new_content

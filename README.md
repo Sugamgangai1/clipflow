@@ -17,6 +17,11 @@ ClipFlow is an evolving learning project developed alongside Corey Schafer's Fas
 - Custom HTTP exception handling.
 - Custom request validation exception handling.
 - Different JSON and HTML error responses for API and browser requests.
+- Pydantic schemas for request and response validation.
+- Field constraints for incoming content data.
+- Content creation through POST /api/content.
+- Backend-generated content IDs and default content status.
+- Response models for consistent API output.
 
 ## Project Structure
 
@@ -57,9 +62,9 @@ clipflow/
 
 ## Current Development Status
 
-**Completed:** Videos 1–3 — FastAPI fundamentals, Jinja2 frontend integration, path parameters, validation, and custom exception handling.
+**Completed:** Videos 1–4 — FastAPI fundamentals, Jinja2 frontend integration, path parameters, exception handling, Pydantic schemas, and request/response validation.
 
-**Next:** Video 4 — Pydantic Models and Request/Response Validation.
+**Next:** Video 5 — Upcoming.
 
 ## Learning Approach
 
